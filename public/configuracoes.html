@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Configurações</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial,sans-serif;
+}
+
+body{
+  background:#03112b;
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+
+.container{
+  width:350px;
+  background:#071633;
+  border-radius:25px;
+  overflow:hidden;
+  box-shadow:0 0 20px rgba(0,0,0,0.4);
+}
+
+.topo{
+  background:#0f8db0;
+  height:120px;
+}
+
+.config{
+  padding:25px;
+  text-align:center;
+}
+
+.config h2{
+  margin-bottom:25px;
+  font-size:28px;
+}
+
+.card{
+  background:#0b1b3f;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:15px;
+  text-align:left;
+}
+
+.card label{
+  display:block;
+  margin-bottom:8px;
+  font-size:14px;
+  color:#b8c7ff;
+}
+
+.card input,
+.card select{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  outline:none;
+  background:#132753;
+  color:white;
+  font-size:15px;
+}
+
+.btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:12px;
+  cursor:pointer;
+  font-size:16px;
+  margin-top:15px;
+  transition:0.3s;
+}
+
+.btn-salvar{
+  background:#00b4d8;
+  color:white;
+}
+
+.btn-sair{
+  background:#ff4d4d;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="topo"></div>
+
+  <div class="config">
+
+    <h2>⚙️ Configurações</h2>
+
+    <div class="card">
+      <label>Email Cadastrado</label>
+
+      <input
+        type="email"
+        id="email"
+        placeholder="Digite seu email"
+      >
+    </div>
+
+    <div class="card">
+      <label>Cidade principal</label>
+
+      <select id="cidadeEscolhida">
+        <option value="-8.05,-34.88,Recife - PE">
+          📍 Recife - PE
+        </option>
+      </select>
+    </div>
+
+    <div class="card">
+      <label>Endereço salvo</label>
+
+      <input
+        type="text"
+        id="enderecoSalvo"
+        placeholder="Ex: Rua, bairro ou local importante"
+      >
+    </div>
+
+    <button
+      class="btn btn-salvar"
+      onclick="salvarAlteracoes()"
+    >
+      Salvar Alterações
+    </button>
+
+    <button
+      class="btn btn-sair"
+      onclick="sairConta()"
+    >
+      Sair da Conta
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+window.onload = function(){
+
+  const emailSalvo =
+    localStorage.getItem("emailUsuario");
+
+  const enderecoSalvo =
+    localStorage.getItem("enderecoSalvo");
+
+  if(emailSalvo){
+    document.getElementById("email").value = emailSalvo;
+  }
+
+  if(enderecoSalvo){
+    document.getElementById("enderecoSalvo").value = enderecoSalvo;
+  }
+}
+
+function salvarAlteracoes(){
+
+  const email =
+    document.getElementById("email").value;
+
+  const endereco =
+    document.getElementById("enderecoSalvo").value;
+
+  const cidadeValor =
+    document.getElementById("cidadeEscolhida").value;
+
+  const dadosCidade =
+    cidadeValor.split(",");
+
+  const latitude = dadosCidade[0];
+  const longitude = dadosCidade[1];
+  const cidade = dadosCidade[2];
+
+  localStorage.setItem("emailUsuario", email);
+  localStorage.setItem("enderecoSalvo", endereco);
+  localStorage.setItem("latitude", latitude);
+  localStorage.setItem("longitude", longitude);
+  localStorage.setItem("cidadeSelecionada", cidade);
+
+  alert("Alterações salvas!");
+
+  window.location.href = "home.html";
+}
+
+function sairConta(){
+
+  localStorage.removeItem("emailUsuario");
+  localStorage.removeItem("enderecoSalvo");
+  localStorage.removeItem("latitude");
+  localStorage.removeItem("longitude");
+  localStorage.removeItem("cidadeSelecionada");
+
+  alert("Você saiu da conta!");
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

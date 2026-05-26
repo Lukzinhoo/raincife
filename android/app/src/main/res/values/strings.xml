@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Raincife</string>
+    <string name="title_activity_main">Raincife</string>
+    <string name="package_name">com.raincife.app</string>
+    <string name="custom_url_scheme">com.raincife.app</string>
+</resources>

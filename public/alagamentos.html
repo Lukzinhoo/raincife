@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pontos de Alagamento</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0f172a;color:white;padding:30px 20px 120px}
+h1{font-size:34px;margin-bottom:20px}
+.card{background:rgba(255,255,255,0.07);border-radius:25px;padding:20px;margin-bottom:20px}
+iframe{width:100%;height:430px;border:0;border-radius:20px}
+.btn{width:100%;padding:16px;border:0;border-radius:16px;background:#2563eb;color:white;font-size:18px;font-weight:700;margin-top:15px}
+.bottom-menu{position:fixed;bottom:15px;left:15px;right:15px;background:#0f172a;border-radius:24px;padding:18px;display:flex;justify-content:space-around}
+.menu-item{text-align:center;color:white;font-size:14px;cursor:pointer}
+.menu-item span{display:block;font-size:26px}
+</style>
+</head>
+
+<body>
+
+<h1>🌊 Pontos de Alagamento</h1>
+
+<div class="card">
+  <p>Mapa com pontos de alagamento em Recife:</p>
+
+  <iframe
+    src="https://www.google.com/maps?q=pontos%20de%20alagamento%20Recife&output=embed">
+  </iframe>
+
+  <button class="btn" onclick="abrirMaps()">
+    Abrir no Google Maps
+  </button>
+</div>
+
+<div class="bottom-menu">
+  <div class="menu-item" onclick="window.location.href='home.html'">
+    <span>🌩️</span>
+    Clima
+  </div>
+
+  <div class="menu-item" onclick="window.location.href='rotas.html'">
+    <span>🗺️</span>
+    Rotas
+  </div>
+
+  <div class="menu-item">
+    <span>🌊</span>
+    Alagamentos
+  </div>
+
+  <div class="menu-item" onclick="window.location.href='configuracoes.html'">
+    <span>⚙️</span>
+    Config
+  </div>
+</div>
+
+<script>
+function abrirMaps(){
+  window.open(
+    "https://www.google.com/maps/search/pontos+de+alagamento+Recife",
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>

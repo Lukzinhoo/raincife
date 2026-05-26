@@ -1,0 +1,56 @@
+<div class="login-card">
+
+    <h2>
+        Login Raincife
+    </h2>
+
+    <form (submit)="fazerLogin($event)">
+
+        <div class="input-group">
+
+            <label>
+                E-mail
+            </label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Digite seu e-mail"
+                required
+            >
+
+        </div>
+
+        <div class="input-group">
+
+            <label>
+                Senha
+            </label>
+
+            <input
+                type="password"
+                id="senha"
+                placeholder="Digite sua senha"
+                required
+            >
+
+        </div>
+
+        <button
+            type="submit"
+            class="btn-login"
+        >
+            Entrar
+        </button>
+
+    </form>
+
+    <a
+        class="create-account"
+        (click)="irCadastro()"
+        style="cursor:pointer;"
+    >
+        Criar Conta
+    </a>
+
+</div>

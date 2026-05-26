@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cadastro - Raincife</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:linear-gradient(to bottom,#4b5563,#1f2937);
+            padding:20px;
+        }
+
+        .register-card{
+            width:100%;
+            max-width:430px;
+            background:#2d3748;
+            padding:45px;
+            border-radius:28px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.40);
+            border:1px solid #4b5563;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#f3f4f6;
+            font-size:30px;
+            letter-spacing:1px;
+        }
+
+        .input-group{
+            margin-bottom:20px;
+        }
+
+        .input-group label{
+            display:block;
+            margin-bottom:8px;
+            color:#d1d5db;
+            font-weight:600;
+            font-size:15px;
+        }
+
+        .input-group input{
+            width:100%;
+            padding:15px;
+            border:1px solid #6b7280;
+            border-radius:14px;
+            font-size:16px;
+            outline:none;
+            background:#4b5563;
+            color:white;
+            transition:0.3s;
+        }
+
+        .input-group input::placeholder{
+            color:#d1d5db;
+        }
+
+        .input-group input:focus{
+            border-color:#60a5fa;
+            transform:scale(1.01);
+        }
+
+        .btn-register{
+            width:100%;
+            padding:15px;
+            background:#60a5fa;
+            border:none;
+            border-radius:14px;
+            color:white;
+            font-size:17px;
+            font-weight:700;
+            cursor:pointer;
+            transition:0.3s;
+            margin-top:10px;
+        }
+
+        .btn-register:hover{
+            background:#3b82f6;
+            transform:translateY(-2px);
+        }
+
+        .back-login{
+            display:block;
+            margin-top:22px;
+            text-align:center;
+            text-decoration:none;
+            color:#d1d5db;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .back-login:hover{
+            color:white;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="register-card">
+
+    
+
+        <h2>
+            Criar Conta
+        </h2>
+
+        <form id="cadastroForm">
+
+            <!-- NOME -->
+            <div class="input-group">
+
+                <label>
+                    Nome
+                </label>
+
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Digite seu nome"
+                    required
+                >
+
+            </div>
+
+            <!-- EMAIL -->
+            <div class="input-group">
+
+                <label>
+                    E-mail
+                </label>
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Digite seu e-mail"
+                    required
+                >
+
+            </div>
+
+            <!-- SENHA -->
+            <div class="input-group">
+
+                <label>
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="senha"
+                    placeholder="Crie uma senha"
+                    required
+                >
+
+            </div>
+
+            <!-- BOTÃO -->
+            <button
+                type="submit"
+                class="btn-register"
+            >
+                Criar Conta
+            </button>
+
+        </form>
+
+        <!-- VOLTAR -->
+        <a
+            href="index.html"
+            class="back-login"
+        >
+            Voltar para Login
+        </a>
+
+    </div>
+
+    <script>
+
+        document
+            .getElementById("cadastroForm")
+            .addEventListener(
+                "submit",
+                (e)=>{
+
+                    e.preventDefault();
+
+                    const nome =
+                        document
+                        .getElementById("nome")
+                        .value;
+
+                    const email =
+                        document
+                        .getElementById("email")
+                        .value;
+
+                    const senha =
+                        document
+                        .getElementById("senha")
+                        .value;
+
+                    const usuario = {
+
+                        nome:nome,
+                        email:email,
+                        senha:senha
+
+                    };
+
+                    localStorage.setItem(
+                        email,
+                        JSON.stringify(usuario)
+                    );
+
+                    alert(
+                        "Conta criada com sucesso!"
+                    );
+
+                    window.location.href =
+                        "index.html";
+
+                }
+            );
+
+    </script>
+
+</body>
+
+</html>

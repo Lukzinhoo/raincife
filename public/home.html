@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raincife</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:linear-gradient(to bottom,#0f172a,#111827,#1e293b);
+    min-height:100vh;
+    color:white;
+    padding:90px 20px 120px;
+}
+
+.top-alert{
+    position:fixed;
+    top:15px;
+    left:15px;
+    right:15px;
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+    padding:16px;
+    border-radius:18px;
+    text-align:center;
+    font-weight:700;
+    font-size:16px;
+    z-index:999;
+    box-shadow:0 10px 20px rgba(239,68,68,0.35);
+    animation:alerta 1s infinite alternate;
+}
+
+@keyframes alerta{
+    from{transform:scale(1);}
+    to{transform:scale(1.02);}
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:30px;
+}
+
+.logo-text h1{
+    font-size:42px;
+    font-weight:800;
+}
+
+.logo-text p{
+    color:#cbd5e1;
+    font-size:16px;
+}
+
+.weather-card{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    border-radius:35px;
+    padding:35px;
+    margin-bottom:28px;
+    box-shadow:0 15px 30px rgba(37,99,235,0.35);
+    position:relative;
+    overflow:hidden;
+}
+
+.weather-icon{
+    font-size:95px;
+    position:absolute;
+    top:25px;
+    right:25px;
+}
+
+.temp{
+    font-size:95px;
+    font-weight:800;
+    margin-bottom:10px;
+}
+
+.weather-info{
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.volume{
+    color:#dbeafe;
+    font-size:20px;
+}
+
+.route-card{
+    background:rgba(255,255,255,0.07);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:28px;
+    padding:26px;
+    margin-bottom:22px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.18);
+}
+
+.mare-card{
+    background:linear-gradient(135deg,#0891b2,#0e7490);
+    border-radius:30px;
+    padding:30px;
+    margin-top:25px;
+    box-shadow:0 12px 24px rgba(8,145,178,0.30);
+}
+
+.mare-card h2{
+    margin-bottom:18px;
+    font-size:32px;
+}
+
+.mare-card p{
+    font-size:20px;
+    margin-bottom:10px;
+}
+
+.bottom-menu{
+    position:fixed;
+    bottom:15px;
+    left:15px;
+    right:15px;
+    background:rgba(15,23,42,0.95);
+    backdrop-filter:blur(12px);
+    border-radius:24px;
+    padding:18px;
+    display:flex;
+    justify-content:space-around;
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.menu-item{
+    text-align:center;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+
+.menu-item span{
+    display:block;
+    font-size:28px;
+    margin-bottom:4px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-alert" id="alertaClima">
+    Carregando clima...
+</div>
+
+<div class="header">
+    <div class="logo-text">
+        <h1>Raincife</h1>
+        <p id="cidade">Localizando...</p>
+    </div>
+</div>
+
+<div class="weather-card">
+    <div class="weather-icon">🌧</div>
+
+    <h1 class="temp" id="temperatura">--</h1>
+
+    <p class="weather-info" id="descricaoClima">
+        Carregando clima...
+    </p>
+
+    <p class="volume" id="umidade">
+        Umidade: --
+    </p>
+</div>
+
+<div class="route-card">
+    <h2 style="margin-bottom:15px;">
+        📡 Radar de Chuva
+    </h2>
+
+    <iframe
+        id="radar"
+        width="100%"
+        height="300"
+        frameborder="0"
+        style="border:none;border-radius:20px;"
+    ></iframe>
+</div>
+
+<div class="mare-card">
+    <h2>🌊 Tábua de Maré</h2>
+    <p>Maré Alta: 18:30</p>
+    <p>Altura: 2.1m</p>
+    <p>Maré Baixa: 03:10</p>
+</div>
+
+<div class="bottom-menu">
+
+    <div
+        class="menu-item"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})"
+    >
+        <span>🌩️</span>
+        Clima
+    </div>
+
+    <div
+        class="menu-item"
+        onclick="window.location.href='rotas.html'"
+    >
+        <span>🗺️</span>
+        Rotas
+    </div>
+
+    <div
+        class="menu-item"
+        onclick="window.location.href='configuracoes.html'"
+    >
+        <span>⚙️</span>
+        Configurações
+    </div>
+
+</div>
+
+<script>
+async function carregarClima(){
+
+    const alerta = document.getElementById("alertaClima");
+
+    const latitude = localStorage.getItem("latitude") || "-8.05";
+    const longitude = localStorage.getItem("longitude") || "-34.88";
+    const cidadeSalva = localStorage.getItem("cidadeSelecionada") || "Recife - PE";
+
+    try{
+
+        const resposta = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,rain,weather_code&timezone=America%2FRecife`
+        );
+
+        const dados = await resposta.json();
+
+        const temperatura = Math.round(dados.current.temperature_2m);
+        const umidade = dados.current.relative_humidity_2m;
+        const chuva = dados.current.rain;
+        const codigo = dados.current.weather_code;
+
+        let clima = "Clima estável";
+
+        if(chuva > 0){
+            clima = "chuva";
+        }else if(codigo >= 51 && codigo <= 67){
+            clima = "garoa";
+        }else if(codigo >= 80 && codigo <= 99){
+            clima = "chuva";
+        }else if(codigo >= 1 && codigo <= 3){
+            clima = "nublado";
+        }
+
+        document.getElementById("temperatura").innerHTML = temperatura + "°C";
+        document.getElementById("descricaoClima").innerHTML = clima;
+        document.getElementById("umidade").innerHTML = "Umidade: " + umidade + "%";
+        document.getElementById("cidade").innerHTML = cidadeSalva;
+
+        document.getElementById("radar").src =
+            `https://embed.windy.com/embed2.html?lat=${latitude}&lon=${longitude}&detailLat=${latitude}&detailLon=${longitude}&width=650&height=450&zoom=8&level=surface&overlay=rain&product=ecmwf`;
+
+        alerta.style.display = "block";
+
+        if(chuva >= 10){
+
+            alerta.innerHTML = "⚠ Alto risco de alagamento";
+            alerta.style.background = "linear-gradient(135deg,#dc2626,#991b1b)";
+
+        }else if(chuva >= 4){
+
+            alerta.innerHTML = "⚠ Atenção para possíveis alagamentos";
+            alerta.style.background = "linear-gradient(135deg,#f97316,#ea580c)";
+
+        }else{
+
+            alerta.style.display = "none";
+        }
+
+    }catch(erro){
+
+        alerta.style.display = "block";
+        alerta.innerHTML = "⚠ Erro ao carregar clima";
+        alerta.style.background = "linear-gradient(135deg,#f59e0b,#d97706)";
+
+        console.log(erro);
+    }
+}
+
+carregarClima();
+</script>
+
+</body>
+</html>
